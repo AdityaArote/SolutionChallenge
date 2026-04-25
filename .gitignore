@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+build/
+dist/
+*.db
+fairlens/backend/venv/
+fairlens/backend/__pycache__/
+
+# Node
+node_modules/
+fairlens/frontend/node_modules/
+fairlens/frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent
+.agent/
+.claude/
+.code-review-graph/
+.mcp.json
+.opencode.json
+MDfiles/
+MDfiles1.zip
+SolutionChallenge .pdf
+files (3).zip

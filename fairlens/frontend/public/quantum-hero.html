@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Neural Matrix</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg-color: #f4f4f6;
+    --text-dark: #111115;
+    --text-muted: #737380;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Isometric Grid Background */
+  .iso-grid {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: 
+      linear-gradient(30deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(150deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 60px 34.64px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .split-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Pane Structure */
+  .pane {
+    width: 50%;
+    height: 100%;
+    position: relative;
+  }
+  .pane.left {
+    border-right: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+  }
+  .pane.right {
+    background: #020204;
+    overflow: hidden;
+  }
+
+  /* Navigation */
+  nav {
+    position: absolute;
+    top: 0; left: 0; width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 5vw;
+    z-index: 20;
+    pointer-events: none;
+  }
+  nav * { pointer-events: auto; }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+  }
+  .logo-mark {
+    width: 20px; height: 20px;
+    border: 2px solid var(--text-dark);
+    position: relative;
+    transform: rotate(45deg);
+  }
+  .logo-mark::after {
+    content: ''; position: absolute;
+    top: 3px; left: 3px; width: 10px; height: 10px;
+    background: var(--text-dark);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 3.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .nav-links span { cursor: pointer; transition: color 0.3s; }
+  .nav-links span:hover { color: var(--text-dark); }
+  
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .lang { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; }
+  .btn-init {
+    background: var(--text-dark);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-init:hover { background: #000; transform: translateY(-1px); }
+
+  /* Left Pane Typography & Elements */
+  .schematic {
+    position: absolute; bottom: 5%; left: 5%; width: 50%; height: 50%;
+    opacity: 0.08; pointer-events: none;
+    background: 
+      radial-gradient(circle at center, transparent 40%, var(--text-dark) 41%, transparent 42%),
+      linear-gradient(90deg, transparent 49%, var(--text-dark) 50%, transparent 51%);
+    background-size: 80px 80px;
+    transform: rotateX(60deg) rotateZ(-45deg);
+    z-index: -1;
+  }
+
+  .overline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 4.5vw;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 2.5rem;
+  }
+  h1 .bold { font-weight: 700; display: block; }
+  h1 .thin { font-weight: 200; display: block; color: var(--text-muted); }
+
+  .desc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 85%;
+    margin-bottom: 3.5rem;
+  }
+
+  /* Custom Geometric Brackets */
+  .tech-bracket {
+    position: relative;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .tech-bracket::before, .tech-bracket::after {
+    content: ''; position: absolute;
+    width: 8px; height: 8px;
+    border-color: var(--text-dark);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .tech-bracket::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .tech-bracket::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+  /* Buttons */
+  .actions { display: flex; gap: 1rem; }
+  .btn {
+    padding: 1.2rem 2.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-solid { background: var(--text-dark); color: #fff; border: none; transition: transform 0.2s; }
+  .btn-solid:hover { transform: translateY(-1px); }
+
+  /* Stats Row */
+  .stats-row {
+    position: absolute;
+    bottom: 2.5rem; left: 5vw; right: 5vw;
+    display: flex;
+    gap: 1.5rem;
+  }
+  .stat-box {
+    flex: 1;
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .stat-val { font-size: 1.8rem; font-weight: 700; letter-spacing: -1px; }
+  .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
+
+  /* Right Pane WebGL Canvas */
+  #webgl-canvas {
+    width: 100%; height: 100%;
+    display: block;
+    mix-blend-mode: screen;
+  }
+  
+  .glow-bg {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vh; height: 80vh;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(200, 0, 255, 0.05) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* HUD Labels */
+  .hud-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+  }
+  .hud-label {
+    position: absolute;
+    padding: 0.6rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #fff;
+    background: rgba(20,20,25,0.4);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    white-space: nowrap;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hud-label::before, .hud-label::after { border-color: rgba(255,255,255,0.6); }
+  
+  /* SVG SVG Lines for HUD */
+  #hud-lines {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  }
+  line { stroke: rgba(255,255,255,0.3); stroke-width: 1; }
+  circle { fill: #00f0ff; }
+
+</style>
+</head>
+<body>
+
+<div class="iso-grid"></div>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark"></div>
+    SYNAPSE.AI
+  </div>
+  <div class="nav-links">
+    <span>// Core</span>
+    <span>// Synapse</span>
+    <span>// Topology</span>
+  </div>
+  <div class="nav-right">
+    <div class="lang">v EN</div>
+    <button class="btn-init">Initialize</button>
+  </div>
+</nav>
+
+<div class="split-container">
+  <!-- Left UI Pane -->
+  <div class="pane left">
+    <div class="schematic"></div>
+    <div class="overline">// GENERATE ONCE, PUBLISH EVERYWHERE</div>
+    <h1>
+      <span class="bold">One piece of content.</span>
+      <span class="thin">Every platform. Instantly.</span>
+    </h1>
+    <div class="desc">
+      Establishing zero-latency neural bridging across all digital syndication vectors. Our quantum topography ensures absolute coherence between core data sets and endpoint distribution nodes.
+    </div>
+    <div class="actions">
+      <div class="tech-bracket btn">Sign in</div>
+      <button class="btn btn-solid">Learn more</button>
+    </div>
+    
+    <div class="stats-row">
+      <div class="tech-bracket stat-box">
+        <div class="stat-val">128Q</div>
+        <div class="stat-label">Coherence</div>
+      </div>
+      <div class="tech-bracket stat-box">
+        <div class="stat-val">0.01ms</div>
+        <div class="stat-label">Latency</div>
+      </div>
+      <div class="tech-bracket stat-box">
+        <div class="stat-val">99.9%</div>
+        <div class="stat-label">Fidelity</div>
+      </div>
+      <div class="tech-bracket stat-box">
+        <div class="stat-val">84k+</div>
+        <div class="stat-label">Synapses</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Generative Pane -->
+  <div class="pane right">
+    <div class="glow-bg"></div>
+    <canvas id="webgl-canvas"></canvas>
+    
+    <div class="hud-container">
+      <svg id="hud-lines">
+        <!-- Lines injected via JS -->
+      </svg>
+      <div class="tech-bracket hud-label" id="hud1" style="top: 20%; left: 15%;">Cryo-State: 15mK</div>
+      <div class="tech-bracket hud-label" id="hud2" style="top: 75%; left: 10%;">Entanglement Ratio</div>
+      <div class="tech-bracket hud-label" id="hud3" style="top: 15%; right: 15%;">Vector Field Active</div>
+      <div class="tech-bracket hud-label" id="hud4" style="bottom: 25%; right: 10%;">Bridging Sync...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /**
+   * WEBGL GENERATIVE MASTERPIECE - 80,000+ Particles
+   * High performance custom shader architecture.
+   */
+  const canvas = document.getElementById('webgl-canvas');
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: false });
+
+  let width, height;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    width = canvas.parentElement.clientWidth;
+    height = canvas.parentElement.clientHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Vertex Shader
+  // Uses mathematical trigonometric flows to twist the neural structure in 3D
+  const vsSource = `
+    attribute vec3 aPos;
+    attribute vec2 aSeed;
+    
+    uniform float uTime;
+    uniform float uDPR;
+    uniform float uAspect;
+    
+    varying vec3 vColor;
+    
+    // Pseudo-random noise
+    float noise(vec2 st) {
+      return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+    }
+
+    void main() {
+      // Base attributes
+      float radius = aPos.x;
+      float theta = aPos.y;
+      float phi = aPos.z;
+      
+      // Time evolution
+      float t = uTime * 0.2 + aSeed.x * 6.28;
+      
+      // Complex Toroidal / Neural math structure
+      float r = radius * (1.0 + 0.3 * sin(theta * 3.0 + t));
+      float x = r * sin(phi) * cos(theta + t * 0.5);
+      float y = r * sin(phi) * sin(theta + t * 0.5);
+      float z = r * cos(phi) + sin(r * 5.0 - t * 2.0) * 0.2;
+      
+      // Adding noise disruption
+      float n = noise(aSeed) * 0.1;
+      x += n * sin(t);
+      y += n * cos(t);
+      
+      // Projection
+      float zDist = z + 2.5;
+      gl_Position = vec4(x / (zDist * uAspect), y / zDist, z * 0.1, 1.0);
+      
+      // Size fades based on distance and device ratio
+      gl_PointSize = max(1.0, (2.0 / zDist) * uDPR);
+      
+      // Color interpolation: Hot Cyan/White Core -> Electric Blue -> Magenta/Violet Edge
+      float distRatio = radius / 1.5;
+      vec3 coreColor = vec3(0.8, 1.0, 1.0); // Cyan-white
+      vec3 midColor = vec3(0.0, 0.4, 1.0);  // Electric Blue
+      vec3 edgeColor = vec3(1.0, 0.0, 0.6); // Magenta/Pink
+      
+      vec3 c = mix(coreColor, midColor, smoothstep(0.0, 0.5, distRatio));
+      c = mix(c, edgeColor, smoothstep(0.4, 1.0, distRatio));
+      
+      // Add a slight flicker based on seed and time
+      float flicker = 0.7 + 0.3 * sin(uTime * 10.0 + aSeed.y * 100.0);
+      vColor = c * flicker;
+    }
+  `;
+
+  // Fragment Shader
+  const fsSource = `
+    precision mediump float;
+    varying vec3 vColor;
+    
+    void main() {
+      // Circular soft particles
+      vec2 coord = gl_PointCoord - vec2(0.5);
+      float dist = length(coord);
+      if (dist > 0.5) discard;
+      
+      float alpha = smoothstep(0.5, 0.1, dist) * 0.8;
+      gl_FragColor = vec4(vColor, alpha);
+    }
+  `;
+
+  function createShader(gl, type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(shader));
+      gl.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+  const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+  
+  const program = gl.createProgram();
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+  gl.useProgram(program);
+
+  // Buffer Data (80,000 Particles)
+  const PARTICLE_COUNT = 85000;
+  const positions = new Float32Array(PARTICLE_COUNT * 3);
+  const seeds = new Float32Array(PARTICLE_COUNT * 2);
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    // Distribute within a spherical volume
+    const u = Math.random();
+    const v = Math.random();
+    
+    // Focus more particles towards the core (power curve)
+    const radius = Math.pow(Math.random(), 1.5) * 1.5; 
+    
+    const theta = u * 2.0 * Math.PI;
+    const phi = Math.acos(2.0 * v - 1.0);
+    
+    positions[i*3] = radius;
+    positions[i*3+1] = theta;
+    positions[i*3+2] = phi;
+    
+    seeds[i*2] = Math.random();
+    seeds[i*2+1] = Math.random();
+  }
+
+  // Position Buffer
+  const posBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(program, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+  // Seed Buffer
+  const seedBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, seedBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+  const aSeed = gl.getAttribLocation(program, 'aSeed');
+  gl.enableVertexAttribArray(aSeed);
+  gl.vertexAttribPointer(aSeed, 2, gl.FLOAT, false, 0, 0);
+
+  // Uniforms
+  const uTimeLoc = gl.getUniformLocation(program, 'uTime');
+  const uDPRLoc = gl.getUniformLocation(program, 'uDPR');
+  const uAspectLoc = gl.getUniformLocation(program, 'uAspect');
+
+  // Additive Blending for that glowing optic fiber look
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+  // Animation Loop
+  let startTime = performance.now();
+  function render() {
+    const time = (performance.now() - startTime) * 0.001;
+    
+    gl.clearColor(0.0, 0.0, 0.0, 0.0); // Transparent to show right pane bg
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    
+    gl.uniform1f(uTimeLoc, time);
+    gl.uniform1f(uDPRLoc, window.devicePixelRatio || 1);
+    gl.uniform1f(uAspectLoc, width / height);
+    
+    gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
+    
+    updateHUDLines();
+    requestAnimationFrame(render);
+  }
+
+  // --- HUD Logic ---
+  const svg = document.getElementById('hud-lines');
+  const labels = [
+    { el: document.getElementById('hud1'), target: { x: 0.4, y: 0.3 } },
+    { el: document.getElementById('hud2'), target: { x: 0.3, y: 0.7 } },
+    { el: document.getElementById('hud3'), target: { x: 0.7, y: 0.4 } },
+    { el: document.getElementById('hud4'), target: { x: 0.6, y: 0.6 } }
+  ];
+
+  function updateHUDLines() {
+    let svgContent = '';
+    labels.forEach(l => {
+      const rect = l.el.getBoundingClientRect();
+      // Start point at the nearest corner/side of the label
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height / 2;
+      
+      // End point is somewhere inside the WebGL canvas (the target)
+      // The target is relative to the right pane window
+      const paneWidth = window.innerWidth / 2;
+      const endX = window.innerWidth / 2 + (paneWidth * l.target.x);
+      const endY = window.innerHeight * l.target.y;
+
+      // Draw the line and the tiny circle at the end
+      svgContent += `<line x1="${startX}" y1="${startY}" x2="${endX}" y2="${endY}" />`;
+      svgContent += `<circle cx="${endX}" cy="${endY}" r="2" />`;
+    });
+    svg.innerHTML = svgContent;
+  }
+
+  // Start
+  render();
+
+</script>
+</body>
+</html>

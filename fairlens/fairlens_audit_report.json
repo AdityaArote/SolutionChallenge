@@ -1,0 +1,440 @@
+{
+  "dataset_bias": {
+    "missing_groups": {
+      "race": {
+        "null_rate": 0.0,
+        "n_groups": 5,
+        "flagged": false,
+        "groups": [
+          "White",
+          "Black",
+          "Hispanic",
+          "Asian",
+          "Other"
+        ]
+      },
+      "gender": {
+        "null_rate": 0.0,
+        "n_groups": 3,
+        "flagged": false,
+        "groups": [
+          "Male",
+          "Non-binary",
+          "Female"
+        ]
+      }
+    },
+    "representation_ratios": {
+      "race": {
+        "White": {
+          "count": 5945,
+          "ratio": 0.5945,
+          "underrepresented": false
+        },
+        "Hispanic": {
+          "count": 1843,
+          "ratio": 0.1843,
+          "underrepresented": false
+        },
+        "Black": {
+          "count": 1297,
+          "ratio": 0.1297,
+          "underrepresented": false
+        },
+        "Asian": {
+          "count": 590,
+          "ratio": 0.059,
+          "underrepresented": true
+        },
+        "Other": {
+          "count": 325,
+          "ratio": 0.0325,
+          "underrepresented": true
+        }
+      },
+      "gender": {
+        "Male": {
+          "count": 5606,
+          "ratio": 0.5606,
+          "underrepresented": false
+        },
+        "Female": {
+          "count": 3920,
+          "ratio": 0.392,
+          "underrepresented": false
+        },
+        "Non-binary": {
+          "count": 474,
+          "ratio": 0.0474,
+          "underrepresented": true
+        }
+      }
+    },
+    "class_imbalance": {
+      "positive_rate": 0.3837,
+      "imbalanced": false,
+      "severity": "LOW"
+    },
+    "dataset_bias_score": 94.5
+  },
+  "proxy_analysis": {
+    "risk_score": 68.5,
+    "mutual_information": {
+      "race": {
+        "zip_code": 0.3426,
+        "approval_probability": 0.1583,
+        "model_prediction": 0.1129,
+        "loan_approved": 0.0762,
+        "employment_years": 0.0062,
+        "credit_score": 0.005,
+        "age": 0.0029,
+        "loan_amount": 0.0005,
+        "income": 0.0
+      },
+      "gender": {
+        "approval_probability": 0.0517,
+        "model_prediction": 0.0382,
+        "loan_approved": 0.0202,
+        "zip_code": 0.0021,
+        "income": 0.002,
+        "age": 0.001,
+        "credit_score": 0.0,
+        "loan_amount": 0.0,
+        "employment_years": 0.0
+      }
+    }
+  },
+  "metrics": {
+    "race": {
+      "demographic_parity": {
+        "spd": 0.4792,
+        "group_rates": {
+          "Asian": 0.5424,
+          "Black": 0.0632,
+          "Hispanic": 0.1715,
+          "Other": 0.52,
+          "White": 0.4962
+        },
+        "privileged_group": "Asian",
+        "underprivileged_group": "Black"
+      },
+      "equal_opportunity": {
+        "eod": 0.1894,
+        "group_tpr": {
+          "White": 0.7831,
+          "Black": 0.5976,
+          "Hispanic": 0.6234,
+          "Asian": 0.7781,
+          "Other": 0.787
+        },
+        "highest_tpr_group": "Other",
+        "lowest_tpr_group": "Black"
+      },
+      "equalized_odds": {
+        "tpr_gap": 0.1894,
+        "fpr_gap": 0.1724,
+        "equalized_odds_diff": 0.3618,
+        "group_tpr": {
+          "White": 0.7831,
+          "Black": 0.5976,
+          "Hispanic": 0.6234,
+          "Asian": 0.7781,
+          "Other": 0.787
+        },
+        "group_fpr": {
+          "White": 0.2164,
+          "Black": 0.0609,
+          "Hispanic": 0.0956,
+          "Asian": 0.2333,
+          "Other": 0.2051
+        }
+      },
+      "disparate_impact_ratio": {
+        "dir": 0.1166,
+        "group_rates": {
+          "Asian": 0.5424,
+          "Black": 0.0632,
+          "Hispanic": 0.1715,
+          "Other": 0.52,
+          "White": 0.4962
+        },
+        "four_fifths_rule_violated": true,
+        "privileged_group": "Asian",
+        "underprivileged_group": "Black"
+      },
+      "false_positive_gap": {
+        "fp_gap": 0.1724,
+        "group_fpr": {
+          "White": 0.2164,
+          "Black": 0.0609,
+          "Hispanic": 0.0956,
+          "Asian": 0.2333,
+          "Other": 0.2051
+        },
+        "highest_fpr_group": "Asian",
+        "lowest_fpr_group": "Black"
+      },
+      "false_negative_gap": {
+        "fn_gap": 0.1894,
+        "group_fnr": {
+          "White": 0.2169,
+          "Black": 0.4024,
+          "Hispanic": 0.3766,
+          "Asian": 0.2219,
+          "Other": 0.213
+        },
+        "highest_fnr_group": "Black",
+        "lowest_fnr_group": "Other"
+      }
+    },
+    "gender": {
+      "demographic_parity": {
+        "spd": 0.2034,
+        "group_rates": {
+          "Female": 0.2602,
+          "Male": 0.4636,
+          "Non-binary": 0.4599
+        },
+        "privileged_group": "Male",
+        "underprivileged_group": "Female"
+      },
+      "equal_opportunity": {
+        "eod": 0.1088,
+        "group_tpr": {
+          "Male": 0.7961,
+          "Non-binary": 0.7706,
+          "Female": 0.6873
+        },
+        "highest_tpr_group": "Male",
+        "lowest_tpr_group": "Female"
+      },
+      "equalized_odds": {
+        "tpr_gap": 0.1088,
+        "fpr_gap": 0.0747,
+        "equalized_odds_diff": 0.1835,
+        "group_tpr": {
+          "Male": 0.7961,
+          "Non-binary": 0.7706,
+          "Female": 0.6873
+        },
+        "group_fpr": {
+          "Male": 0.1916,
+          "Non-binary": 0.1875,
+          "Female": 0.1169
+        }
+      },
+      "disparate_impact_ratio": {
+        "dir": 0.5613,
+        "group_rates": {
+          "Female": 0.2602,
+          "Male": 0.4636,
+          "Non-binary": 0.4599
+        },
+        "four_fifths_rule_violated": true,
+        "privileged_group": "Male",
+        "underprivileged_group": "Female"
+      },
+      "false_positive_gap": {
+        "fp_gap": 0.0747,
+        "group_fpr": {
+          "Male": 0.1916,
+          "Non-binary": 0.1875,
+          "Female": 0.1169
+        },
+        "highest_fpr_group": "Male",
+        "lowest_fpr_group": "Female"
+      },
+      "false_negative_gap": {
+        "fn_gap": 0.1088,
+        "group_fnr": {
+          "Male": 0.2039,
+          "Non-binary": 0.2294,
+          "Female": 0.3127
+        },
+        "highest_fnr_group": "Female",
+        "lowest_fnr_group": "Male"
+      }
+    }
+  },
+  "risk_scores": {
+    "dataset_bias_score": 94.5,
+    "model_bias_score": 93.6,
+    "proxy_feature_score": 68.5,
+    "final_fairness_index": 87.6,
+    "deployment_readiness": {
+      "fairness_index": 87.6,
+      "risk_level": "HIGH RISK",
+      "recommendation": "Do not deploy. Significant discriminatory impact detected across protected groups. Requires model retraining with fairness constraints (ExponentiatedGradient or similar). Consider dataset collection improvements and proxy feature removal.",
+      "eu_ai_act_note": "EU AI Act Article 13 transparency and Article 14 human oversight are mandatory. This system likely qualifies as high-risk under Annex III.",
+      "thresholds": {
+        "low": 30,
+        "medium": 60,
+        "high": 100
+      }
+    }
+  },
+  "explainability": {
+    "global_importance": {
+      "approval_probability": 0.0702,
+      "income": 0.001,
+      "credit_score": 0.0008,
+      "employment_years": 0.0007,
+      "age": 0.0006,
+      "loan_amount": 0.0005,
+      "zip_code": 0.0005,
+      "race": 0.0001,
+      "education": 0.0001,
+      "gender": 0.0001
+    },
+    "group_disparity_drivers": {
+      "race": {
+        "White": {
+          "approval_probability": 0.0643,
+          "income": 0.0011,
+          "credit_score": 0.0007,
+          "employment_years": 0.0006,
+          "age": 0.0006
+        },
+        "Hispanic": {
+          "approval_probability": 0.0706,
+          "credit_score": 0.0008,
+          "income": 0.0007,
+          "employment_years": 0.0007,
+          "loan_amount": 0.0005
+        },
+        "Asian": {
+          "approval_probability": 0.0618,
+          "income": 0.0012,
+          "credit_score": 0.0008,
+          "race": 0.0007,
+          "employment_years": 0.0006
+        },
+        "Other": {
+          "approval_probability": 0.0746,
+          "income": 0.0011,
+          "credit_score": 0.0008,
+          "employment_years": 0.0006,
+          "age": 0.0006
+        },
+        "Black": {
+          "approval_probability": 0.0972,
+          "credit_score": 0.001,
+          "employment_years": 0.0009,
+          "income": 0.0007,
+          "zip_code": 0.0006
+        }
+      },
+      "gender": {
+        "Male": {
+          "approval_probability": 0.0695,
+          "income": 0.0011,
+          "credit_score": 0.0008,
+          "employment_years": 0.0006,
+          "age": 0.0006
+        },
+        "Female": {
+          "approval_probability": 0.071,
+          "income": 0.0009,
+          "credit_score": 0.0008,
+          "employment_years": 0.0007,
+          "loan_amount": 0.0005
+        },
+        "Non-binary": {
+          "approval_probability": 0.0711,
+          "income": 0.001,
+          "employment_years": 0.0007,
+          "credit_score": 0.0007,
+          "age": 0.0006
+        }
+      }
+    }
+  },
+  "mitigation_simulation": {
+    "strategy": "reweight",
+    "target_col": "race",
+    "metrics_after": {
+      "race": {
+        "demographic_parity": {
+          "spd": 0.4792,
+          "group_rates": {
+            "Asian": 0.5424,
+            "Black": 0.0632,
+            "Hispanic": 0.1715,
+            "Other": 0.52,
+            "White": 0.4962
+          },
+          "privileged_group": "Asian",
+          "underprivileged_group": "Black"
+        },
+        "equal_opportunity": {
+          "eod": 0.4777,
+          "group_tpr": {
+            "White": 0.5695,
+            "Black": 0.8902,
+            "Hispanic": 0.769,
+            "Asian": 0.4125,
+            "Other": 0.6154
+          },
+          "highest_tpr_group": "Black",
+          "lowest_tpr_group": "Asian"
+        },
+        "equalized_odds": {
+          "tpr_gap": 0.4777,
+          "fpr_gap": 0.2271,
+          "equalized_odds_diff": 0.7048,
+          "group_tpr": {
+            "White": 0.5695,
+            "Black": 0.8902,
+            "Hispanic": 0.769,
+            "Asian": 0.4125,
+            "Other": 0.6154
+          },
+          "group_fpr": {
+            "White": 0.1416,
+            "Black": 0.3086,
+            "Hispanic": 0.2764,
+            "Asian": 0.0815,
+            "Other": 0.1346
+          }
+        },
+        "disparate_impact_ratio": {
+          "dir": 0.1166,
+          "group_rates": {
+            "Asian": 0.5424,
+            "Black": 0.0632,
+            "Hispanic": 0.1715,
+            "Other": 0.52,
+            "White": 0.4962
+          },
+          "four_fifths_rule_violated": true,
+          "privileged_group": "Asian",
+          "underprivileged_group": "Black"
+        },
+        "false_positive_gap": {
+          "fp_gap": 0.2271,
+          "group_fpr": {
+            "White": 0.1416,
+            "Black": 0.3086,
+            "Hispanic": 0.2764,
+            "Asian": 0.0815,
+            "Other": 0.1346
+          },
+          "highest_fpr_group": "Black",
+          "lowest_fpr_group": "Asian"
+        },
+        "false_negative_gap": {
+          "fn_gap": 0.4777,
+          "group_fnr": {
+            "White": 0.4305,
+            "Black": 0.1098,
+            "Hispanic": 0.231,
+            "Asian": 0.5875,
+            "Other": 0.3846
+          },
+          "highest_fnr_group": "Asian",
+          "lowest_fnr_group": "Black"
+        }
+      }
+    }
+  }
+}

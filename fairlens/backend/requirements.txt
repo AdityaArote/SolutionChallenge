@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+numpy
+fairlearn==0.10.0
+shap==0.44.1
+reportlab
+python-multipart
+scikit-learn
