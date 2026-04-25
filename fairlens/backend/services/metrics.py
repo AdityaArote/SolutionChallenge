@@ -16,10 +16,7 @@ import os
 
 from fairlearn.metrics import demographic_parity_difference, equalized_odds_difference
 
-# Add project root to path so src/ modules can be imported
-_PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
-if _PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, _PROJECT_ROOT)
+# Imports from internal src package
 
 from src.fairness_metrics.fairness_metrics_engine import (
     false_positive_gap,
